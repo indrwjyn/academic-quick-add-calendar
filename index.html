@@ -134,7 +134,7 @@
                                     class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                             </div>
                             <div>
-                                <label for="deadlineTime" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Jam Deadline (WIB)</label>
+                                <label for="deadlineTime" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Jam Deadline</label>
                                 <input type="time" id="deadlineTime" value="23:59" required
                                     class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                             </div>
@@ -195,7 +195,7 @@
                                     class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                             </div>
                             <div>
-                                <label for="remindTime" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Jam (WIB)</label>
+                                <label for="remindTime" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Jam</label>
                                 <input type="time" id="remindTime" value="10:00" required
                                     class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                             </div>
@@ -211,12 +211,12 @@
                         </div>
                     </div>
 
-                    <!-- 5. PENGULANGAN (REPEAT MINGGUAN - WAJIB TANGGAL BERAKHIR) -->
+                    <!-- 5. PENGULANGAN (REPEAT HARIAN / MINGGUAN - WAJIB TANGGAL BERAKHIR) -->
                     <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800">
                         <div class="flex items-center justify-between gap-4">
                             <div>
-                                <label for="repeatToggle" class="text-sm font-medium text-slate-700 dark:text-slate-200 block">5. Pengulangan (Repeat Mingguan)</label>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aktifkan jika jadwal pengingat berulang setiap minggu</p>
+                                <label for="repeatToggle" class="text-sm font-medium text-slate-700 dark:text-slate-200 block">5. Pengulangan (Repeat)</label>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aktifkan jika jadwal pengingat berulang secara rutin</p>
                             </div>
                             <!-- Toggle Switch Ya / Tidak -->
                             <div class="flex items-center gap-2.5 shrink-0">
@@ -228,14 +228,26 @@
                             </div>
                         </div>
 
-                        <!-- Input Tanggal Berakhir Pengulangan (Wajib saat aktif) -->
-                        <div id="repeatOptions" class="hidden mt-3.5 pt-3.5 border-t border-slate-200 dark:border-slate-800 space-y-2">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <label for="repeatUntil" class="text-xs font-medium text-slate-700 dark:text-slate-200">
-                                    Tanggal Berakhir Pengulangan <span class="text-rose-500 dark:text-rose-400">*</span>
-                                </label>
-                                <input type="date" id="repeatUntil" value=""
-                                    class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        <!-- Opsi Frekuensi & Tanggal Berakhir Pengulangan (Wajib saat aktif) -->
+                        <div id="repeatOptions" class="hidden mt-3.5 pt-3.5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="repeatFreq" class="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
+                                        Frekuensi Pengulangan
+                                    </label>
+                                    <select id="repeatFreq"
+                                        class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition cursor-pointer">
+                                        <option value="DAILY">Harian</option>
+                                        <option value="WEEKLY" selected>Mingguan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="repeatUntil" class="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
+                                        Tanggal Berakhir <span class="text-rose-500 dark:text-rose-400">*</span>
+                                    </label>
+                                    <input type="date" id="repeatUntil" value=""
+                                        class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                                </div>
                             </div>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400">
                                 Tanggal berakhir wajib diisi agar pengulangan memiliki batas jelas (tidak bisa berulang selamanya).
@@ -405,6 +417,7 @@
             const elEventDuration = document.getElementById('eventDuration');
             const elRepeatToggle = document.getElementById('repeatToggle');
             const elRepeatOptions = document.getElementById('repeatOptions');
+            const elRepeatFreq = document.getElementById('repeatFreq');
             const elRepeatUntil = document.getElementById('repeatUntil');
             const elRepeatStatusLabel = document.getElementById('repeatStatusLabel');
             const elRepeatError = document.getElementById('repeatError');
@@ -413,8 +426,8 @@
             // Elemen DOM Preview & Riwayat
             const elPreviewTitle = document.getElementById('previewTitle');
             const elPreviewTime = document.getElementById('previewTime');
-            const elPreviewRepeatText = document.getElementById('previewRepeatText');
             const elPreviewRepeatBadge = document.getElementById('previewRepeatBadge');
+            const elPreviewRepeatText = document.getElementById('previewRepeatText');
             const elPreviewDetails = document.getElementById('previewDetails');
             const elHistoryList = document.getElementById('historyList');
             const elHistoryEmpty = document.getElementById('historyEmpty');
@@ -423,60 +436,21 @@
             const elToastContainer = document.getElementById('toastContainer');
             const elBtnThemeToggle = document.getElementById('btnThemeToggle');
 
-            // State Aplikasi
+            // State Riwayat
             let savedTasks = [];
-            let clearConfirmTimeout = null;
-            let isConfirmingClear = false;
 
             /**
-             * Escape karakter HTML untuk keamanan rendering riwayat
+             * Memformat objek Date menjadi string YYYY-MM-DD sesuai waktu lokal perangkat
              */
-            function escapeHtml(str) {
-                return String(str || '')
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#39;');
-            }
-
-            /**
-             * Menampilkan notifikasi toast
-             */
-            function showToast(message, type = 'success') {
-                const toast = document.createElement('div');
-                const colorClass = type === 'error'
-                    ? 'bg-rose-600 text-white border-rose-500'
-                    : type === 'info'
-                        ? 'bg-slate-800 dark:bg-slate-700 text-white border-slate-600'
-                        : 'bg-emerald-600 text-white border-emerald-500';
-
-                toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2 ${colorClass}`;
-                toast.textContent = message;
-                elToastContainer.appendChild(toast);
-
-                requestAnimationFrame(() => {
-                    toast.classList.remove('opacity-0', 'translate-y-2');
-                });
-
-                setTimeout(() => {
-                    toast.classList.add('opacity-0', 'translate-y-2');
-                    setTimeout(() => toast.remove(), 300);
-                }, 3200);
-            }
-
-            /**
-             * Format objek Date menjadi YYYY-MM-DD (waktu lokal)
-             */
-            function formatDateInput(date) {
-                const y = date.getFullYear();
-                const m = String(date.getMonth() + 1).padStart(2, '0');
-                const d = String(date.getDate()).padStart(2, '0');
+            function toISODateLocal(dateObj) {
+                const y = dateObj.getFullYear();
+                const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+                const d = String(dateObj.getDate()).padStart(2, '0');
                 return `${y}-${m}-${d}`;
             }
 
             /**
-             * Parse string YYYY-MM-DD menjadi objek Date lokal
+             * Mem-parsing string YYYY-MM-DD ke objek Date lokal (menghindari bug pergeseran timezone)
              */
             function parseLocalDate(dateStr) {
                 if (!dateStr) return null;
@@ -486,7 +460,7 @@
             }
 
             /**
-             * Format tanggal ke format Indonesia ringkas (mis: 20 Des 2026)
+             * Memformat YYYY-MM-DD menjadi "20 Des 2026"
              */
             function formatTanggalRingkas(dateStr) {
                 const d = parseLocalDate(dateStr);
@@ -495,59 +469,104 @@
             }
 
             /**
-             * Format tanggal lengkap dengan nama hari (mis: Jumat, 18 Des 2026)
+             * Memformat YYYY-MM-DD menjadi "Jumat, 18 Des 2026"
              */
             function formatTanggalLengkap(dateStr) {
                 const d = parseLocalDate(dateStr);
-                if (!d) return '[Tanggal]';
+                if (!d) return '-';
                 return `${HARI_ID[d.getDay()]}, ${d.getDate()} ${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
             }
 
             /**
-             * Mencari tanggal terdekat untuk hari tertentu (0=Minggu ... 5=Jumat)
+             * Menghitung tanggal berikutnya untuk hari target (0=Minggu, ..., 2=Selasa, 5=Jumat)
              */
-            function getNextWeekday(targetDay) {
+            function getNextDayOfWeek(targetDay) {
                 const now = new Date();
                 const currentDay = now.getDay();
-                let diff = (targetDay - currentDay + 7) % 7;
-                if (diff === 0) diff = 7;
-                const result = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
-                return result;
+                let diff = targetDay - currentDay;
+                if (diff <= 0) diff += 7;
+                const nextDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+                return toISODateLocal(nextDate);
             }
 
             /**
-             * Inisialisasi tanggal default: Deadline = +7 hari, Pengingat = +5 hari (atau Jumat terdekat)
+             * Menghitung waktu berakhir berdasarkan tanggal, jam mulai, dan durasi (menit)
              */
-            function initDefaultDates() {
-                const today = new Date();
-                const deadline = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
-                const remind = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
+            function calculateEndDateTime(dateStr, timeStr, durationMinutes) {
+                const base = parseLocalDate(dateStr);
+                if (!base || !timeStr) return null;
+                const [hours, minutes] = timeStr.split(':').map(Number);
+                if (isNaN(hours) || isNaN(minutes)) return null;
 
-                elDeadlineDate.value = formatDateInput(deadline);
-                elDeadlineTime.value = '23:59';
-                elRemindDate.value = formatDateInput(remind);
-                elRemindTime.value = '10:00';
-                elEventDuration.value = '60';
+                const start = new Date(base.getFullYear(), base.getMonth(), base.getDate(), hours, minutes, 0);
+                const end = new Date(start.getTime() + durationMinutes * 60000);
+
+                const formatCompact = (dt) => {
+                    const y = dt.getFullYear();
+                    const m = String(dt.getMonth() + 1).padStart(2, '0');
+                    const d = String(dt.getDate()).padStart(2, '0');
+                    const hh = String(dt.getHours()).padStart(2, '0');
+                    const mm = String(dt.getMinutes()).padStart(2, '0');
+                    return `${y}${m}${d}T${hh}${mm}00`;
+                };
+
+                const endHH = String(end.getHours()).padStart(2, '0');
+                const endMM = String(end.getMinutes()).padStart(2, '0');
+
+                return {
+                    startCompact: formatCompact(start),
+                    endCompact: formatCompact(end),
+                    endTimeStr: `${endHH}:${endMM}`
+                };
             }
 
             /**
-             * Mengatur visibilitas input custom saat dropdown "Lainnya" dipilih
+             * Memformat YYYY-MM-DD menjadi format UNTIL untuk RRULE (akhir hari UTC/WIB)
              */
-            function handleJenisChange(focusCustom = false) {
-                const isCustom = elJenisSelect.value === 'Lainnya';
-
-                elCustomJenisWrapper.classList.toggle('hidden', !isCustom);
-                if (!isCustom) {
-                    elJenisError.classList.add('hidden');
-                } else if (focusCustom) {
-                    setTimeout(() => elCustomJenisInput.focus(), 30);
-                }
-
-                updatePreview();
+            function formatRruleUntil(dateStr) {
+                const clean = dateStr.replace(/-/g, '');
+                return `${clean}T235959Z`;
             }
 
             /**
-             * Menampilkan atau menyembunyikan pesan error inline pada Repeat
+             * Escape HTML untuk mencegah XSS saat merender riwayat lokal
+             */
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            /**
+             * Menampilkan notifikasi Toast
+             */
+            function showToast(message, type = 'success') {
+                const toast = document.createElement('div');
+                const colorClass = type === 'error'
+                    ? 'bg-rose-600 text-white border-rose-500'
+                    : type === 'info'
+                        ? 'bg-slate-800 dark:bg-slate-700 text-white border-slate-700'
+                        : 'bg-indigo-600 text-white border-indigo-500';
+
+                toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 ${colorClass}`;
+                toast.textContent = message;
+                elToastContainer.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-2', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-2', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            /**
+             * Menampilkan atau menyembunyikan pesan error pengulangan
              */
             function setRepeatError(msg) {
                 if (msg) {
@@ -560,44 +579,6 @@
             }
 
             /**
-             * Menambahkan menit ke string jam HH:MM dan mengembalikan { endDateStr, endTimeStr }
-             */
-            function calculateEndDateTime(dateStr, timeStr, durationMinutes) {
-                const d = parseLocalDate(dateStr);
-                if (!d || !timeStr) return null;
-                const [hours, minutes] = timeStr.split(':').map(Number);
-                const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hours, minutes, 0);
-                const end = new Date(start.getTime() + durationMinutes * 60000);
-
-                return {
-                    start,
-                    end,
-                    endDateStr: formatDateInput(end),
-                    endTimeStr: `${String(end.getHours()).padStart(2, '0')}:${String(end.getMinutes()).padStart(2, '0')}`
-                };
-            }
-
-            /**
-             * Format Date menjadi YYYYMMDDTHHMMSS (tanpa Z agar mengikuti TZID / ctz Asia/Jakarta)
-             */
-            function formatCalendarTimestamp(date) {
-                const y = date.getFullYear();
-                const m = String(date.getMonth() + 1).padStart(2, '0');
-                const d = String(date.getDate()).padStart(2, '0');
-                const hh = String(date.getHours()).padStart(2, '0');
-                const mm = String(date.getMinutes()).padStart(2, '0');
-                const ss = String(date.getSeconds()).padStart(2, '0');
-                return `${y}${m}${d}T${hh}${mm}${ss}`;
-            }
-
-            /**
-             * Format tanggal YYYY-MM-DD menjadi UNTIL RRULE (YYYYMMDDT235959Z)
-             */
-            function formatRruleUntil(dateStr) {
-                return `${dateStr.replace(/-/g, '')}T235959Z`;
-            }
-
-            /**
              * Label durasi ramah baca
              */
             function formatDurationLabel(minutes) {
@@ -605,6 +586,13 @@
                 if (minutes === 60) return '1 jam';
                 if (minutes === 120) return '2 jam';
                 return `${minutes} menit`;
+            }
+
+            /**
+             * Label frekuensi pengulangan ramah baca
+             */
+            function getRepeatFreqLabel(freq) {
+                return freq === 'DAILY' ? 'Harian' : 'Mingguan';
             }
 
             /**
@@ -621,16 +609,17 @@
                 const remindTime = elRemindTime.value || '10:00';
                 const duration = parseInt(elEventDuration.value, 10) || 60;
                 const repeat = elRepeatToggle.checked;
+                const repeatFreq = elRepeatFreq.value === 'DAILY' ? 'DAILY' : 'WEEKLY';
                 const repeatUntil = elRepeatUntil.value;
                 const catatan = elCatatan.value.trim();
 
-                const matkulDisplay = matkul || '[Nama Matkul]';
-                const deadlineShort = formatTanggalRingkas(deadlineDate);
-                const title = `${matkulDisplay} (deadline ${deadlineShort} - ${jenisTugasDisplay})`;
+                const displayMatkul = matkul || '[Nama Matkul]';
+                const displayDeadline = formatTanggalRingkas(deadlineDate);
+                const title = `${displayMatkul} (deadline ${displayDeadline} - ${jenisTugasDisplay})`;
 
                 const detailLines = [
                     `Jenis Tugas: ${jenisTugasDisplay}`,
-                    `Deadline: ${formatTanggalLengkap(deadlineDate)} pukul ${deadlineTime} WIB`
+                    `Deadline Pengumpulan: ${deadlineDate ? `${formatTanggalLengkap(deadlineDate)}, ${deadlineTime} WIB` : '-'}`
                 ];
                 if (catatan) {
                     detailLines.push(`Catatan: ${catatan}`);
@@ -647,6 +636,7 @@
                     remindTime,
                     duration,
                     repeat,
+                    repeatFreq,
                     repeatUntil,
                     catatan,
                     title,
@@ -672,11 +662,13 @@
                 }
 
                 if (data.repeat) {
+                    const freqLabel = getRepeatFreqLabel(data.repeatFreq);
+                    elPreviewRepeatBadge.textContent = `↻ ${freqLabel}`;
                     elPreviewRepeatBadge.classList.remove('hidden');
                     if (data.repeatUntil) {
-                        elPreviewRepeatText.textContent = `Berulang mingguan hingga ${formatTanggalLengkap(data.repeatUntil)}`;
+                        elPreviewRepeatText.textContent = `Berulang ${freqLabel.toLowerCase()} hingga ${formatTanggalLengkap(data.repeatUntil)}`;
                     } else {
-                        elPreviewRepeatText.textContent = 'Berulang mingguan (wajib isi tanggal berakhir)';
+                        elPreviewRepeatText.textContent = `Berulang ${freqLabel.toLowerCase()} (wajib isi tanggal berakhir)`;
                     }
                 } else {
                     elPreviewRepeatBadge.classList.add('hidden');
@@ -685,74 +677,69 @@
             }
 
             /**
-             * Validasi seluruh input wajib sebelum membuat jadwal / ekspor
+             * Validasi seluruh input wajib sebelum membuat tautan / mengunduh .ics
              */
-            function validateForm() {
-                const data = getFormData();
+            function validateForm(data) {
                 elJenisError.classList.add('hidden');
                 setRepeatError('');
 
                 if (!data.matkul) {
                     showToast('Nama Mata Kuliah wajib diisi.', 'error');
                     elMatkul.focus();
-                    return null;
+                    return false;
                 }
-
                 if (!data.deadlineDate) {
                     showToast('Tanggal Deadline wajib diisi.', 'error');
                     elDeadlineDate.focus();
-                    return null;
+                    return false;
                 }
-
                 if (data.isCustomJenis && !data.jenisTugas) {
                     elJenisError.classList.remove('hidden');
                     showToast('Jenis tugas lainnya wajib diisi.', 'error');
                     elCustomJenisInput.focus();
-                    return null;
+                    return false;
                 }
-
                 if (!data.remindDate || !data.remindTime) {
-                    showToast('Tanggal dan Jam Pengingat wajib diisi.', 'error');
+                    showToast('Tanggal & Jam Pengingat wajib diisi.', 'error');
                     elRemindDate.focus();
-                    return null;
+                    return false;
                 }
-
                 if (data.repeat) {
                     if (!data.repeatUntil) {
                         setRepeatError('Tanggal berakhir pengulangan wajib diisi.');
-                        showToast('Tanggal berakhir pengulangan wajib diisi.', 'error');
+                        showToast('Isi tanggal berakhir pengulangan terlebih dahulu.', 'error');
                         elRepeatUntil.focus();
-                        return null;
+                        return false;
                     }
                     if (data.repeatUntil < data.remindDate) {
                         setRepeatError('Tanggal berakhir tidak boleh lebih awal dari tanggal pengingat.');
-                        showToast('Tanggal berakhir harus sama atau setelah tanggal pengingat.', 'error');
+                        showToast('Tanggal berakhir harus setelah atau sama dengan tanggal pengingat.', 'error');
                         elRepeatUntil.focus();
-                        return null;
+                        return false;
                     }
                 }
-
-                return data;
+                return true;
             }
 
             /**
-             * Menyusun URL Quick-Add Google Calendar
+             * Membangun URL Google Calendar Quick Add
              */
             function buildGoogleCalendarUrl(data) {
                 const calc = calculateEndDateTime(data.remindDate, data.remindTime, data.duration);
-                const startStr = formatCalendarTimestamp(calc.start);
-                const endStr = formatCalendarTimestamp(calc.end);
-
                 const params = new URLSearchParams({
                     action: 'TEMPLATE',
                     text: data.title,
-                    dates: `${startStr}/${endStr}`,
                     details: data.details,
                     ctz: 'Asia/Jakarta'
                 });
 
+                if (calc) {
+                    params.append('dates', `${calc.startCompact}/${calc.endCompact}`);
+                }
+
                 if (data.repeat && data.repeatUntil) {
-                    params.append('recur', `RRULE:FREQ=WEEKLY;UNTIL=${formatRruleUntil(data.repeatUntil)}`);
+                    const freq = data.repeatFreq === 'DAILY' ? 'DAILY' : 'WEEKLY';
+                    params.append('recur', `RRULE:FREQ=${freq};UNTIL=${formatRruleUntil(data.repeatUntil)}`);
                 }
 
                 return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -763,34 +750,27 @@
              */
             function buildICSContent(data) {
                 const calc = calculateEndDateTime(data.remindDate, data.remindTime, data.duration);
-                const dtStart = formatCalendarTimestamp(calc.start);
-                const dtEnd = formatCalendarTimestamp(calc.end);
-                const dtStamp = formatCalendarTimestamp(new Date()) + 'Z';
-                const uid = `academic-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@quickadd.local`;
-
-                const escapeICS = (text) => String(text || '')
-                    .replace(/\\/g, '\\\\')
-                    .replace(/\n/g, '\\n')
-                    .replace(/,/g, '\\,')
-                    .replace(/;/g, '\\;');
+                const uid = `academic-${Date.now()}@quickadd.local`;
+                const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+                const escapeIcs = (str) => String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 
                 const lines = [
                     'BEGIN:VCALENDAR',
                     'VERSION:2.0',
                     'PRODID:-//Academic Quick-Add Calendar//ID',
                     'CALSCALE:GREGORIAN',
-                    'METHOD:PUBLISH',
                     'BEGIN:VEVENT',
                     `UID:${uid}`,
                     `DTSTAMP:${dtStamp}`,
-                    `DTSTART;TZID=Asia/Jakarta:${dtStart}`,
-                    `DTEND;TZID=Asia/Jakarta:${dtEnd}`,
-                    `SUMMARY:${escapeICS(data.title)}`,
-                    `DESCRIPTION:${escapeICS(data.details)}`
+                    `DTSTART;TZID=Asia/Jakarta:${calc ? calc.startCompact : ''}`,
+                    `DTEND;TZID=Asia/Jakarta:${calc ? calc.endCompact : ''}`,
+                    `SUMMARY:${escapeIcs(data.title)}`,
+                    `DESCRIPTION:${escapeIcs(data.details)}`
                 ];
 
                 if (data.repeat && data.repeatUntil) {
-                    lines.push(`RRULE:FREQ=WEEKLY;UNTIL=${formatRruleUntil(data.repeatUntil)}`);
+                    const freq = data.repeatFreq === 'DAILY' ? 'DAILY' : 'WEEKLY';
+                    lines.push(`RRULE:FREQ=${freq};UNTIL=${formatRruleUntil(data.repeatUntil)}`);
                 }
 
                 lines.push('END:VEVENT', 'END:VCALENDAR');
@@ -798,41 +778,9 @@
             }
 
             /**
-             * Menyalin teks ke clipboard menggunakan fallback kompatibel iframe
+             * Memuat riwayat tugas dari localStorage
              */
-            function copyTextToClipboard(text) {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.setAttribute('readonly', '');
-                textarea.style.position = 'fixed';
-                textarea.style.top = '-9999px';
-                document.body.appendChild(textarea);
-                textarea.select();
-                let success = false;
-                try {
-                    success = document.execCommand('copy');
-                } catch (err) {
-                    success = false;
-                }
-                document.body.removeChild(textarea);
-                return success;
-            }
-
-            /**
-             * Menyimpan daftar riwayat ke localStorage
-             */
-            function persistTasks() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedTasks));
-                } catch (e) {
-                    showToast('Gagal menyimpan ke penyimpanan lokal browser.', 'error');
-                }
-            }
-
-            /**
-             * Memuat riwayat dari localStorage
-             */
-            function loadTasks() {
+            function loadHistory() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     savedTasks = raw ? JSON.parse(raw) : [];
@@ -844,24 +792,33 @@
             }
 
             /**
-             * Menambahkan entri baru ke riwayat tugas lokal
+             * Menyimpan riwayat tugas ke localStorage
+             */
+            function saveHistoryToStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedTasks));
+                } catch (e) {
+                    showToast('Gagal menyimpan ke penyimpanan lokal browser.', 'error');
+                }
+            }
+
+            /**
+             * Menambahkan entri tugas baru ke daftar riwayat (maks. 30 item terbaru)
              */
             function addTaskToHistory(data) {
-                const entry = {
-                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-                    createdAt: new Date().toISOString(),
+                const newTask = {
+                    id: `task_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                    createdAt: Date.now(),
                     ...data
                 };
-                savedTasks.unshift(entry);
-                if (savedTasks.length > 30) {
-                    savedTasks = savedTasks.slice(0, 30);
-                }
-                persistTasks();
+                savedTasks.unshift(newTask);
+                if (savedTasks.length > 30) savedTasks = savedTasks.slice(0, 30);
+                saveHistoryToStorage();
                 renderHistory();
             }
 
             /**
-             * Render daftar riwayat tugas lokal
+             * Merender daftar riwayat tugas lokal
              */
             function renderHistory() {
                 elHistoryCount.textContent = String(savedTasks.length);
@@ -878,55 +835,105 @@
 
                 elHistoryList.innerHTML = savedTasks.map((task) => {
                     const gcalUrl = buildGoogleCalendarUrl(task);
+                    const freqLabel = getRepeatFreqLabel(task.repeatFreq);
                     const repeatBadge = task.repeat
-                        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-500/20">↻ s.d. ${escapeHtml(formatTanggalRingkas(task.repeatUntil))}</span>`
+                        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-500/20">↻ ${escapeHtml(freqLabel)} s.d. ${escapeHtml(formatTanggalRingkas(task.repeatUntil))}</span>`
                         : '';
 
                     return `
-                        <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40 transition">
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40 transition">
                             <div class="flex items-start justify-between gap-2">
-                                <h4 class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug break-words">${escapeHtml(task.title)}</h4>
+                                <h4 class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug break-words">
+                                    ${escapeHtml(task.title)}
+                                </h4>
+                                <button type="button" data-action="delete" data-id="${escapeHtml(task.id)}" title="Hapus item"
+                                    class="text-slate-400 hover:text-rose-500 p-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 transition shrink-0 cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
                             </div>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                                <span>⏰ ${escapeHtml(formatTanggalRingkas(task.remindDate))}, ${escapeHtml(task.remindTime)} WIB</span>
-                                ${repeatBadge}
-                            </div>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80">
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                                Pengingat: ${escapeHtml(formatTanggalLengkap(task.remindDate))} • ${escapeHtml(task.remindTime)} WIB (${escapeHtml(formatDurationLabel(task.duration || 60))})
+                            </p>
+                            ${repeatBadge ? `<div class="mt-1.5">${repeatBadge}</div>` : ''}
+                            <div class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80">
                                 <button type="button" data-action="load" data-id="${escapeHtml(task.id)}"
-                                    class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition cursor-pointer">
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition cursor-pointer">
                                     Muat ke Form
                                 </button>
                                 <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer"
-                                    class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 dark:hover:border-indigo-500/40 transition">
-                                    Buka Calendar
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition">
+                                    Buka Calendar ↗
                                 </a>
-                                <button type="button" data-action="delete" data-id="${escapeHtml(task.id)}"
-                                    class="ml-auto px-2 py-1 rounded-lg text-[11px] font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer">
-                                    Hapus
-                                </button>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
 
-            // ==========================================
-            // EVENT LISTENERS
-            // ==========================================
+            /**
+             * Inisialisasi nilai tanggal bawaan (Deadline +7 hari dari hari ini, Pengingat besok / Jumat)
+             */
+            function setDefaultDates() {
+                const now = new Date();
+                const plus7 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7);
+                elDeadlineDate.value = toISODateLocal(plus7);
+                elDeadlineTime.value = '23:59';
+                elRemindDate.value = getNextDayOfWeek(5); // Default Jumat terdekat
+                elRemindTime.value = '10:00';
+                elEventDuration.value = '60';
+            }
 
-            // Toggle Tema Light / Dark Mode
+            // Event: Toggle Tema Light / Dark
             elBtnThemeToggle.addEventListener('click', () => {
                 const isDark = document.documentElement.classList.toggle('dark');
                 try {
                     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
                 } catch (e) {
-                    // Abaikan jika storage dibatasi
+                    // Abaikan jika storage diblokir
                 }
-                showToast(isDark ? 'Mode Gelap diaktifkan.' : 'Mode Terang diaktifkan.', 'info');
+            });
+
+            // Event: Dropdown Jenis Tugas (tampilkan input khusus saat "Lainnya" dipilih)
+            elJenisSelect.addEventListener('change', () => {
+                const isCustom = elJenisSelect.value === 'Lainnya';
+                elCustomJenisWrapper.classList.toggle('hidden', !isCustom);
+                elJenisError.classList.add('hidden');
+                if (isCustom) {
+                    elCustomJenisInput.focus();
+                }
+                updatePreview();
+            });
+
+            // Event: Preset Cepat Jumat 10:00 & Selasa 20:00
+            document.getElementById('presetJumat').addEventListener('click', () => {
+                elRemindDate.value = getNextDayOfWeek(5);
+                elRemindTime.value = '10:00';
+                setRepeatError('');
+                updatePreview();
+                showToast('Pengingat diatur ke Jumat terdekat 10:00 WIB', 'info');
+            });
+
+            document.getElementById('presetSelasa').addEventListener('click', () => {
+                elRemindDate.value = getNextDayOfWeek(2);
+                elRemindTime.value = '20:00';
+                setRepeatError('');
+                updatePreview();
+                showToast('Pengingat diatur ke Selasa terdekat 20:00 WIB', 'info');
+            });
+
+            // Event: Toggle Pengulangan (Repeat)
+            elRepeatToggle.addEventListener('change', () => {
+                const isActive = elRepeatToggle.checked;
+                elRepeatOptions.classList.toggle('hidden', !isActive);
+                elRepeatStatusLabel.textContent = isActive ? 'Ya' : 'Tidak';
+                setRepeatError('');
+                updatePreview();
             });
 
             // Pembaruan Live Preview pada setiap perubahan input
-            [elMatkul, elDeadlineDate, elDeadlineTime, elCustomJenisInput, elRemindDate, elRemindTime, elEventDuration, elRepeatUntil, elCatatan].forEach((el) => {
+            [elMatkul, elDeadlineDate, elDeadlineTime, elCustomJenisInput, elRemindDate, elRemindTime, elEventDuration, elRepeatFreq, elRepeatUntil, elCatatan].forEach((el) => {
                 el.addEventListener('input', () => {
                     if (el === elCustomJenisInput) elJenisError.classList.add('hidden');
                     if (el === elRepeatUntil || el === elRemindDate) setRepeatError('');
@@ -935,198 +942,153 @@
                 el.addEventListener('change', updatePreview);
             });
 
-            // Dropdown Pilihan Jenis Tugas
-            elJenisSelect.addEventListener('change', () => {
-                handleJenisChange(elJenisSelect.value === 'Lainnya');
-            });
-
-            // Toggle Pengulangan Mingguan
-            elRepeatToggle.addEventListener('change', () => {
-                const isActive = elRepeatToggle.checked;
-                elRepeatOptions.classList.toggle('hidden', !isActive);
-                elRepeatStatusLabel.textContent = isActive ? 'Ya' : 'Tidak';
-                elRepeatStatusLabel.className = isActive
-                    ? 'text-xs font-semibold text-indigo-600 dark:text-indigo-400'
-                    : 'text-xs font-medium text-slate-500 dark:text-slate-400';
-
-                if (!isActive) {
-                    setRepeatError('');
-                }
-                updatePreview();
-            });
-
-            // Preset Cepat: Jumat 10:00
-            document.getElementById('presetJumat').addEventListener('click', () => {
-                elRemindDate.value = formatDateInput(getNextWeekday(5));
-                elRemindTime.value = '10:00';
-                setRepeatError('');
-                updatePreview();
-                showToast('Pengingat diatur ke Jumat pukul 10:00 WIB.', 'info');
-            });
-
-            // Preset Cepat: Selasa 20:00
-            document.getElementById('presetSelasa').addEventListener('click', () => {
-                elRemindDate.value = formatDateInput(getNextWeekday(2));
-                elRemindTime.value = '20:00';
-                setRepeatError('');
-                updatePreview();
-                showToast('Pengingat diatur ke Selasa pukul 20:00 WIB.', 'info');
-            });
-
             // Reset Form
             document.getElementById('btnResetForm').addEventListener('click', () => {
                 document.getElementById('taskForm').reset();
                 elJenisSelect.value = 'Tugas Tertulis';
+                elCustomJenisWrapper.classList.add('hidden');
                 elCustomJenisInput.value = '';
                 elJenisError.classList.add('hidden');
                 elRepeatToggle.checked = false;
                 elRepeatOptions.classList.add('hidden');
+                elRepeatFreq.value = 'WEEKLY';
                 elRepeatUntil.value = '';
-                setRepeatError('');
                 elRepeatStatusLabel.textContent = 'Tidak';
-                elRepeatStatusLabel.className = 'text-xs font-medium text-slate-500 dark:text-slate-400';
-                initDefaultDates();
-                handleJenisChange(false);
+                setRepeatError('');
+                setDefaultDates();
+                updatePreview();
                 showToast('Form berhasil direset.', 'info');
             });
 
             // Aksi 1: Tambah ke Google Calendar
             document.getElementById('btnOpenGCal').addEventListener('click', () => {
-                const data = validateForm();
-                if (!data) return;
+                const data = getFormData();
+                if (!validateForm(data)) return;
 
-                const url = buildGoogleCalendarUrl(data);
                 addTaskToHistory(data);
+                const url = buildGoogleCalendarUrl(data);
                 window.open(url, '_blank', 'noopener,noreferrer');
-                showToast('Membuka Google Calendar & menyimpan ke riwayat!');
+                showToast('Membuka Google Calendar & menyimpan riwayat.');
             });
 
             // Aksi 2: Unduh File .ics
             document.getElementById('btnDownloadICS').addEventListener('click', () => {
-                const data = validateForm();
-                if (!data) return;
+                const data = getFormData();
+                if (!validateForm(data)) return;
 
-                try {
-                    const icsContent = buildICSContent(data);
-                    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-                    const blobUrl = URL.createObjectURL(blob);
-                    const safeName = data.matkul.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'tugas';
-                    const link = document.createElement('a');
-                    link.href = blobUrl;
-                    link.download = `${safeName}_${data.deadlineDate}.ics`;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-
-                    addTaskToHistory(data);
-                    showToast('File .ics berhasil diunduh & disimpan ke riwayat!');
-                } catch (e) {
-                    showToast('Gagal membuat file .ics.', 'error');
-                }
+                addTaskToHistory(data);
+                const icsContent = buildICSContent(data);
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const safeName = data.matkul.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tugas-kuliah';
+                a.href = url;
+                a.download = `${safeName}-pengingat.ics`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('File .ics berhasil diunduh & disimpan ke riwayat.');
             });
 
-            // Aksi 3: Salin Teks Ringkasan
+            // Aksi 3: Salin Teks Ringkasan (menggunakan document.execCommand untuk kompatibilitas iframe)
             document.getElementById('btnCopyText').addEventListener('click', () => {
                 const data = getFormData();
+                const freqLabel = getRepeatFreqLabel(data.repeatFreq);
                 const repeatInfo = data.repeat
-                    ? (data.repeatUntil ? `Ya (Mingguan hingga ${formatTanggalLengkap(data.repeatUntil)})` : 'Ya (Mingguan)')
+                    ? (data.repeatUntil ? `Ya (${freqLabel} hingga ${formatTanggalLengkap(data.repeatUntil)})` : `Ya (${freqLabel})`)
                     : 'Tidak';
 
-                const summaryText = [
+                const textToCopy = [
                     `Judul: ${data.title}`,
-                    `Pengingat: ${formatTanggalLengkap(data.remindDate)} pukul ${data.remindTime} WIB (${formatDurationLabel(data.duration)})`,
+                    `Waktu Pengingat: ${data.remindDate ? formatTanggalLengkap(data.remindDate) : '-'} pukul ${data.remindTime} WIB (${formatDurationLabel(data.duration)})`,
                     `Pengulangan: ${repeatInfo}`,
                     data.details
                 ].join('\n');
 
-                if (copyTextToClipboard(summaryText)) {
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = textToCopy;
+                    textarea.setAttribute('readonly', '');
+                    textarea.style.position = 'fixed';
+                    textarea.style.left = '-9999px';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
                     showToast('Ringkasan tugas berhasil disalin!');
-                } else {
+                } catch (e) {
                     showToast('Gagal menyalin teks ke clipboard.', 'error');
                 }
             });
 
-            // Aksi Riwayat: Muat ke Form & Hapus Item (Event Delegation)
+            // Aksi Riwayat: Muat ke Form & Hapus Item
             elHistoryList.addEventListener('click', (e) => {
                 const btn = e.target.closest('button[data-action]');
                 if (!btn) return;
-
-                const action = btn.dataset.action;
-                const id = btn.dataset.id;
-                const task = savedTasks.find((t) => t.id === id);
-                if (!task) return;
+                const action = btn.getAttribute('data-action');
+                const id = btn.getAttribute('data-id');
 
                 if (action === 'delete') {
                     savedTasks = savedTasks.filter((t) => t.id !== id);
-                    persistTasks();
+                    saveHistoryToStorage();
                     renderHistory();
-                    showToast('Tugas dihapus dari riwayat.', 'info');
+                    showToast('Item riwayat dihapus.', 'info');
                     return;
                 }
 
                 if (action === 'load') {
+                    const task = savedTasks.find((t) => t.id === id);
+                    if (!task) return;
+
                     elMatkul.value = task.matkul || '';
                     elDeadlineDate.value = task.deadlineDate || '';
                     elDeadlineTime.value = task.deadlineTime || '23:59';
 
-                    // Pulihkan Jenis Tugas (cek apakah termasuk preset atau "Lainnya")
-                    if (PRESET_JENIS.includes(task.jenisTugas)) {
+                    if (task.jenisTugas && PRESET_JENIS.includes(task.jenisTugas)) {
                         elJenisSelect.value = task.jenisTugas;
+                        elCustomJenisWrapper.classList.add('hidden');
                         elCustomJenisInput.value = '';
-                    } else {
+                    } else if (task.jenisTugas) {
                         elJenisSelect.value = 'Lainnya';
-                        elCustomJenisInput.value = task.jenisTugas || '';
+                        elCustomJenisWrapper.classList.remove('hidden');
+                        elCustomJenisInput.value = task.jenisTugas;
+                    } else {
+                        elJenisSelect.value = 'Tugas Tertulis';
+                        elCustomJenisWrapper.classList.add('hidden');
+                        elCustomJenisInput.value = '';
                     }
-                    handleJenisChange(false);
 
                     elRemindDate.value = task.remindDate || '';
                     elRemindTime.value = task.remindTime || '10:00';
                     elEventDuration.value = String(task.duration || 60);
-
                     elRepeatToggle.checked = Boolean(task.repeat);
                     elRepeatOptions.classList.toggle('hidden', !task.repeat);
+                    elRepeatFreq.value = task.repeatFreq === 'DAILY' ? 'DAILY' : 'WEEKLY';
                     elRepeatUntil.value = task.repeatUntil || '';
                     elRepeatStatusLabel.textContent = task.repeat ? 'Ya' : 'Tidak';
-                    elRepeatStatusLabel.className = task.repeat
-                        ? 'text-xs font-semibold text-indigo-600 dark:text-indigo-400'
-                        : 'text-xs font-medium text-slate-500 dark:text-slate-400';
-                    setRepeatError('');
-
                     elCatatan.value = task.catatan || '';
+
+                    elJenisError.classList.add('hidden');
+                    setRepeatError('');
                     updatePreview();
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                     showToast('Data tugas dimuat ke form.', 'info');
                 }
             });
 
-            // Hapus Semua Riwayat (Konfirmasi dua klik tanpa confirm())
+            // Aksi Riwayat: Hapus Semua
             elBtnClearAll.addEventListener('click', () => {
-                if (!isConfirmingClear) {
-                    isConfirmingClear = true;
-                    elBtnClearAll.textContent = 'Klik lagi untuk hapus';
-                    clearConfirmTimeout = setTimeout(() => {
-                        isConfirmingClear = false;
-                        elBtnClearAll.textContent = 'Hapus Semua';
-                    }, 3500);
-                    return;
-                }
-
-                clearTimeout(clearConfirmTimeout);
-                isConfirmingClear = false;
-                elBtnClearAll.textContent = 'Hapus Semua';
                 savedTasks = [];
-                persistTasks();
+                saveHistoryToStorage();
                 renderHistory();
                 showToast('Semua riwayat tugas telah dihapus.', 'info');
             });
 
-            // Inisialisasi saat halaman siap
-            window.addEventListener('DOMContentLoaded', () => {
-                initDefaultDates();
-                handleJenisChange(false);
-                loadTasks();
-            });
+            // Inisialisasi Aplikasi
+            setDefaultDates();
+            loadHistory();
+            updatePreview();
         })();
     </script>
 </body>
